@@ -1,0 +1,17 @@
+INFANTERÍA FIT — PWA inicial
+
+Contenido:
+- index.html, styles.css, app.js
+- manifest.webmanifest, sw.js, icon.svg
+
+Cómo probar:
+1. Descomprime el ZIP.
+2. Publica la carpeta en un hosting HTTPS estático (por ejemplo GitHub Pages, Netlify o similar).
+3. Abre la URL en Chrome Android.
+4. Usa "Instalar app" o el menú ⋮ > Añadir a pantalla principal.
+
+Nota:
+- Los datos se guardan localmente en el navegador mediante localStorage.
+- Esta versión no tiene sincronización en la nube ni conexión directa con Symmetry.
+- Registro manual y una importación CSV básica están incluidos. El CSV debe tener encabezados compatibles.
+- No se importan automáticamente datos desde una cuenta Symmetry.

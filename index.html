@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18231b">
+<meta name="description" content="INFANTERÍA FIT: planificación y seguimiento de preparación física.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<title>INFANTERÍA FIT</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">IF</div><div><b>INFANTERÍA FIT</b><small>PREPARACIÓN · CONSTANCIA · PROGRESO</small></div></div>
+  <button id="installBtn" class="install hidden">Instalar app</button>
+</header>
+<div class="shell">
+<aside class="sidebar">
+  <div class="profile"><div class="avatar">IM</div><div><b>Mi preparación</b><small>Plan de 90 días</small></div></div>
+  <nav id="nav">
+    <button class="nav active" data-view="home">▦ <span>Inicio</span></button>
+    <button class="nav" data-view="plan">▤ <span>Mi plan</span></button>
+    <button class="nav" data-view="log">✓ <span>Registro</span></button>
+    <button class="nav" data-view="symmetry">↗ <span>Symmetry</span></button>
+    <button class="nav" data-view="stats">▥ <span>Estadísticas</span></button>
+    <button class="nav" data-view="recovery">◷ <span>Recuperación</span></button>
+  </nav>
+  <div class="side-note">ENTRENA CON TÉCNICA<br><span>La recuperación también cuenta.</span></div>
+</aside>
+<main id="app">
+<section class="view" id="view-home">
+  <div class="eyebrow">PANEL DE CONTROL / 01</div>
+  <h1>Tu preparación<br><em>empieza aquí.</em></h1>
+  <p class="sub">Un paso constante cada día. Prioriza la técnica, la recuperación y el progreso gradual.</p>
+  <div class="hero-grid">
+    <article class="hero-card"><div class="card-label">PROGRESO DEL PLAN</div><div class="big-number" id="dayNumber">DÍA 1 <span>/ 90</span></div><div class="progress"><i id="dayBar"></i></div><small id="dayHint">Configura el inicio de tu plan en Ajustes.</small></article>
+    <article class="hero-card accent"><div class="card-label">SESIONES COMPLETADAS</div><div class="big-number" id="doneCount">0</div><small>Sesiones marcadas como completadas</small></article>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">HOY</div><h2 id="todayFocus">Fuerza general</h2></div><span class="pill" id="todayTag">ADAPTACIÓN</span></div>
+  <article class="panel"><div id="todayWorkout" class="workout-text"></div><div class="actions"><button class="primary" data-go="log">Registrar sesión</button><button class="ghost" data-go="plan">Ver plan completo</button></div></article>
+  <div class="stats-grid">
+    <article class="metric"><small>MINUTOS REGISTRADOS</small><b id="minutesCount">0</b><span>min</span></article>
+    <article class="metric"><small>SESIONES PARCIALES</small><b id="partialCount">0</b><span>sesiones</span></article>
+    <article class="metric"><small>PRÓXIMO PASO</small><b class="metric-word">Constancia</b><span>sin entrenar al agotamiento</span></article>
+  </div>
+  <article class="panel note"><b>Recordatorio de seguridad</b><p>Detén la sesión si aparece dolor, mareo o malestar. Si estás cansado o enfermo, elige recuperación. No necesitas entrenar al máximo para progresar.</p></article>
+</section>
+
+<section class="view hidden" id="view-plan">
+  <div class="eyebrow">PROGRAMA / 02</div><h1>Plan de <em>90 días.</em></h1>
+  <p class="sub">Cinco días de actividad planificada y dos días de recuperación o descanso. Ajusta el esfuerzo a cómo te sientas.</p>
+  <div class="toolbar"><label>Etapa <select id="stageFilter"><option value="Todas">Todas</option><option>Adaptación</option><option>Desarrollo</option><option>Preparación</option></select></label><label>Semana <select id="weekFilter"><option value="Todas">Todas</option></select></label></div>
+  <div id="planList" class="plan-list"></div>
+</section>
+
+<section class="view hidden" id="view-log">
+  <div class="eyebrow">SEGUIMIENTO / 03</div><h1>Registro de <em>sesiones.</em></h1>
+  <p class="sub">Anota lo que realmente hiciste. Puedes marcar una sesión completa, parcial, pendiente o descanso.</p>
+  <article class="panel">
+    <form id="logForm" class="form-grid">
+      <label>Fecha<input type="date" id="logDate" required></label>
+      <label>Tipo de sesión<select id="logType"><option>Fuerza general</option><option>Resistencia</option><option>Piernas y estabilidad</option><option>Movilidad</option><option>Fuerza y resistencia</option><option>Otro</option></select></label>
+      <label>Estado<select id="logStatus"><option>Completado</option><option>Parcial</option><option>Pendiente</option><option>Descanso</option></select></label>
+      <label>Duración (minutos)<input type="number" id="logMinutes" min="0" max="300" placeholder="Ej. 25"></label>
+      <label class="wide">Ejercicios realizados<textarea id="logExercises" rows="3" placeholder="Ej. Sentadilla: 2 series de 8; flexión en pared: 2 series de 6"></textarea></label>
+      <label class="wide">Notas / cómo te sentiste<textarea id="logNotes" rows="2" placeholder="Técnica, energía, molestias o modificaciones..."></textarea></label>
+      <button class="primary wide" type="submit">Guardar registro</button>
+    </form>
+  </article>
+  <h2 class="list-title">Historial</h2><div id="logList" class="log-list"></div>
+</section>
+
+<section class="view hidden" id="view-symmetry">
+  <div class="eyebrow">IMPORTACIÓN / 04</div><h1>Datos de <em>Symmetry.</em></h1>
+  <p class="sub">Puedes añadir los datos manualmente desde el resumen de entrenamiento o importar un CSV si Symmetry ofrece esa exportación.</p>
+  <div class="two-col">
+    <article class="panel"><h2>Registro manual</h2>
+      <form id="symForm" class="form-grid">
+        <label>Fecha<input type="date" id="symDate" required></label>
+        <label>Nombre del entrenamiento<input id="symWorkout" placeholder="Ej. Piernas" required></label>
+        <label>Duración (min)<input type="number" id="symMinutes" min="0" placeholder="5"></label>
+        <label>Series totales<input type="number" id="symSets" min="0" placeholder="5"></label>
+        <label class="wide">Ejercicios y resultados<textarea id="symExercises" rows="4" placeholder="Sentadilla: 4 series × 6 reps, 0 kg&#10;Peso muerto rumano: 1 × 8 reps, 0 kg" required></textarea></label>
+        <button class="primary wide" type="submit">Guardar datos de Symmetry</button>
+      </form>
+    </article>
+    <article class="panel"><h2>Importar archivo CSV</h2><p class="muted">La importación funciona con columnas como: fecha, entrenamiento, ejercicio, series, repeticiones, peso_kg, minutos, estado. Si el archivo usa otros encabezados, puedes seguir usando el registro manual.</p>
+      <label class="file-button">Elegir CSV<input type="file" id="csvFile" accept=".csv,text/csv" hidden></label>
+      <div id="importMessage" class="muted small">Todavía no se ha seleccionado ningún archivo.</div>
+      <div class="divider"></div><h3>Entrenamientos importados</h3><div id="symList" class="log-list"></div>
+    </article>
+  </div>
+  <article class="panel note"><b>Conexión directa</b><p>Esta primera versión no inicia sesión ni se conecta directamente a Symmetry. Para automatizarlo necesitaremos confirmar que el servicio ofrece una exportación o integración compatible.</p></article>
+</section>
+
+<section class="view hidden" id="view-stats">
+  <div class="eyebrow">ANÁLISIS / 05</div><h1>Tu evolución, <em>con calma.</em></h1>
+  <p class="sub">Indicadores de constancia y volumen de actividad registrados en esta app.</p>
+  <div class="stats-grid"><article class="metric"><small>COMPLETADAS</small><b id="sDone">0</b><span>sesiones</span></article><article class="metric"><small>PARCIALES</small><b id="sPartial">0</b><span>sesiones</span></article><article class="metric"><small>TIEMPO TOTAL</small><b id="sMinutes">0</b><span>minutos</span></article></div>
+  <article class="panel"><h2>Actividad de los últimos 7 días</h2><div id="weekChart" class="bars"></div></article>
+  <article class="panel"><h2>Evaluaciones de rendimiento</h2><p class="muted">Registra resultados cómodos y comparables, sin competir contra otras personas ni forzar pruebas máximas.</p>
+    <form id="evalForm" class="form-grid"><label>Indicador<select id="evalName"><option>Caminata continua</option><option>Flexiones adaptadas</option><option>Plancha</option><option>Movilidad</option><option>Otro</option></select></label><label>Resultado<input id="evalValue" placeholder="Ej. 12"></label><label>Unidad<input id="evalUnit" placeholder="minutos / reps / segundos"></label><label>Fecha<input id="evalDate" type="date"></label><label class="wide">Observaciones<input id="evalNotes" placeholder="Cómo te sentiste y condiciones de la prueba"></label><button class="primary wide">Guardar evaluación</button></form>
+    <div id="evalList" class="log-list"></div>
+  </article>
+</section>
+
+<section class="view hidden" id="view-recovery">
+  <div class="eyebrow">BIENESTAR / 06</div><h1>Recuperación y <em>hábitos.</em></h1>
+  <p class="sub">El descanso, la hidratación y escuchar al cuerpo forman parte de la preparación.</p>
+  <article class="panel"><form id="habitForm" class="form-grid">
+    <label>Fecha<input type="date" id="habitDate" required></label>
+    <label>Horas de sueño<input type="number" id="habitSleep" min="0" max="24" step=".5" placeholder="Ej. 8"></label>
+    <label>Hidratación<select id="habitWater"><option>Normal</option><option>Necesito hidratarme más</option><option>No registrado</option></select></label>
+    <label>Energía percibida<select id="habitEnergy"><option>Buena</option><option>Normal</option><option>Baja</option></select></label>
+    <label class="wide">Molestias / observaciones<textarea id="habitNotes" rows="2" placeholder="Anota molestias o si necesitas descansar."></textarea></label>
+    <button class="primary wide">Guardar día</button>
+  </form></article>
+  <div id="habitList" class="log-list"></div>
+</section>
+</main>
+</div>
+<footer>INFANTERÍA FIT · Herramienta personal de seguimiento. No sustituye orientación profesional ni las indicaciones oficiales de selección.</footer>
+<script src="app.js"></script>
+</body></html>

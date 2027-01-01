@@ -1,0 +1,9 @@
+{
+  "name": "INFANTERÍA FIT",
+  "short_name": "Infantería Fit",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101510",
+  "theme_color": "#18231b",
+  "description": "Preparación física y seguimiento de sesiones."
+}
